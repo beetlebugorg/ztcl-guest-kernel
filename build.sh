@@ -9,8 +9,8 @@
 # an arm64 kernel on an x86-64 host.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
-KERNEL=${KERNEL:-7.3.6}
-KERNEL_SHA=8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723
+KERNEL=${KERNEL:-7.3.7}
+KERNEL_SHA=c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
 arch=${ARCH:-x86_64}
 work=${WORK:-$here/work}
 out=${OUT:-$here/out/$arch}
