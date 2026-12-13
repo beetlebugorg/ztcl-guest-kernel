@@ -35,6 +35,7 @@ Run `./build.sh` on Linux. `ARCH=arm64` builds the arm64 kernel, and `LLVM=1` bu
 | `40-x86_64-boot` | One UART, and the built-in command line: `percpu_alloc=page console=ttynull tsc=reliable ioapic_clean page_reporting.page_reporting_order=3 page_reporting.page_reporting_delay_ms=50`. The command line of the VMM comes after it. |
 | `40-arm64-boot` | No options yet. arm64 has no built-in command line that goes before the one of the VMM. |
 | `50-workload` | The system calls of common programs (node, git, toolchains, Claude Code, sandboxes): madvise, membarrier, rseq, SysV IPC, POSIX message queues, seccomp filters, AIO, process_vm_readv, userfaultfd, THP in madvise mode, fhandle, inotify, fanotify, kcmp, namespaces, high resolution timers with no idle tick, and vmgenid. |
+| `60-isolation` | Process isolation of ztcl (`thread::create -isolation process`, ztcl#1315): cgroup v2 with the memory, pids, and cpu controllers, securityfs, and Landlock. |
 
 ### The patches
 
