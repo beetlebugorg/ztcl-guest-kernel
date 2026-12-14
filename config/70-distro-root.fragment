@@ -1,0 +1,13 @@
+# A root disk of a distribution (beetlebugorg/ztcl#2341): a project, such
+# as the stack tests of ztk, boots its own root disk with ext4 and runs a
+# desktop stack in the guest. It needs ext4, buffers from memory
+# that a GPU can share (udmabuf), and a virtual GPU (vgem). SHMEM and
+# MEMFD_CREATE are the base of udmabuf. In the kernel of ztcl (Linux
+# 6.12.10, x86-64) these options added 412 KiB to bzImage.
+CONFIG_EXT4_FS=y
+CONFIG_SHMEM=y
+CONFIG_MEMFD_CREATE=y
+CONFIG_DMA_SHARED_BUFFER=y
+CONFIG_UDMABUF=y
+CONFIG_DRM=y
+CONFIG_DRM_VGEM=y

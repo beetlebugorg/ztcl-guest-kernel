@@ -23,7 +23,7 @@ case $arch in
 esac
 frags="$here/config/10-base.fragment"
 [ -f "$here/config/20-$arch.fragment" ] && frags="$frags $here/config/20-$arch.fragment"
-frags="$frags $here/config/30-boot.fragment $here/config/40-$arch-boot.fragment $here/config/50-workload.fragment $here/config/60-isolation.fragment"
+frags="$frags $here/config/30-boot.fragment $here/config/40-$arch-boot.fragment $here/config/50-workload.fragment $here/config/60-isolation.fragment $here/config/70-distro-root.fragment"
 # A fixed time, user, and host give the same bytes on each build.
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1767225600}
 export KBUILD_BUILD_TIMESTAMP="@$SOURCE_DATE_EPOCH"
